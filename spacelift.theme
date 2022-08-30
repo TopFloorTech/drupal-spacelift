@@ -135,23 +135,17 @@ function spacelift_theme_suggestions_user_alter(array &$suggestions, array $vari
  *   The theme regions to include.
  */
 function spacelift_set_interior_regions(array &$variables, array $includedRegions) {
-  /** @var \Drupal\block\BlockRepositoryInterface $blockRepository */
-  $blockRepository = \Drupal::service('block.repository');
+  $theme_name = \Drupal::service('theme.manager')->getActiveTheme()->getName();
+
   /** @var \Drupal\Core\Entity\EntityViewBuilderInterface $viewBuilder */
   $viewBuilder = \Drupal::service('entity_type.manager')->getViewBuilder('block');
-  $allBlocks = $blockRepository->getVisibleBlocksPerRegion();
-  $regions = array_intersect(array_keys($allBlocks), $includedRegions);
-  $blocks = array_filter($allBlocks, function ($key) use ($regions) {
-    return in_array($key, $regions);
-  }, ARRAY_FILTER_USE_KEY);
 
-  foreach ($blocks as $region => $blockList) {
-    /**
-     * @var string $blockKey
-     * @var \Drupal\block\BlockInterface $block
-     */
-    foreach ($blockList as $blockKey => $block) {
-      $variables[$region][$blockKey] = $viewBuilder->view($block);
+  foreach ($includedRegions as $region) {
+    $blocks = \Drupal::entityTypeManager()->getStorage('block')->loadByProperties(array('theme' => $theme_name, 'region' => $region));
+    foreach ($blocks as $blockKey => $block) { // \Drupal\block\Entity\Block
+      if ($block->status()) {
+        $variables[$region][$blockKey] = $viewBuilder->view($block);
+      }
     }
   }
 }

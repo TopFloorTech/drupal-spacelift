@@ -1,6 +1,8 @@
 SUMMARY
 -------
 
+Note: 8.x-2.1 contains Drupal 9.x compatibility fixes for the 8.x-2.x version of SpaceLift.
+
 Spacelift is a forward-thinking, developer-focused base theme for Drupal 8 
 providing a minimalistic, standards-based framework to ease headaches, 
 encourage component-based code reuse, and help you take your 
