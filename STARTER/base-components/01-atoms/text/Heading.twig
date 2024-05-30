@@ -19,7 +19,7 @@
   {% set heading__attributes = (heading_attributes|default([]))|merge({'itemprop': 'headline'}) %}
 {% endif %}
 
-{% spaceless %}
+{% apply spaceless %}
   <h{{ heading__level }}
     {{ suit(heading__base_class, heading__modifiers, heading__blockname, heading__extra_classes) }}
     {% for attribute, value in heading__attributes %}
@@ -38,4 +38,4 @@
       {{ heading }}
     {% endif %}
   </h{{ heading__level }}>
-{% endspaceless %}
+{% endapply %}

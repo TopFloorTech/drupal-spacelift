@@ -49,9 +49,9 @@
 {% set image_entity = paragraph.field_media.entity.field_media_image.entity|merge({'#image_style': 'thumbnail'}) %}
 
 
-{% spaceless %}
+{% apply spaceless %}
   {% include '@atoms/images/Image/BackgroundImage.twig' with {
     background_image__base_class: header_banner_image__base_class,
     background_image__attributes: {'style': "background: url(" ~ file_url(image_entity.uri.value) ~ ") no-repeat center; background-size: cover;"},
   } %}
-{% endspaceless %}
+{% endapply %}

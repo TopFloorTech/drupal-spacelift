@@ -22,7 +22,7 @@
 
 {% set link__base_class = link__base_class|default('Link') %}
 
-{% spaceless %}
+{% apply spaceless %}
   <a {{ suit(link__base_class, link__modifiers, link__blockname, link__extra_classes) }}
     {% for attribute, value in link__attributes %}
       {{ attribute }}="{{ value }}"
@@ -32,4 +32,4 @@
       {{ link__content }}
     {% endblock %}
   </a>
-{% endspaceless %}
+{% endapply %}

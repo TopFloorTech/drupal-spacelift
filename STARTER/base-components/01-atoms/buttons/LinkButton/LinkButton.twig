@@ -19,7 +19,7 @@
 
 {% set link_button__base_class = link_button__base_class|default('LinkButton') %}
 
-{% spaceless %}
+{% apply spaceless %}
   <{{ link_button__type }}
     {% if link_button__type == 'a' %}
       href="{{ link_button__url }}"
@@ -28,4 +28,4 @@
     <span class="fal fa-times"></span>
     {{ link_button__title }}
   </{{ link_button__type }}>
-{% endspaceless %}
+{% endapply %}

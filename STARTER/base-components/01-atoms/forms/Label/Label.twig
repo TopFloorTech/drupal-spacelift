@@ -19,10 +19,10 @@
   'for': label__for,
 } %}
 
-{% spaceless %}
+{% apply spaceless %}
   <label {{ add_attributes(additional_attributes) }}>
      {% block label__content %}
        {{ label__content }}
      {% endblock %}
   </label>
-{% endspaceless %}
+{% endapply %}
