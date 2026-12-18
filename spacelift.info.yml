@@ -2,7 +2,7 @@ name: Spacelift
 type: theme
 description: A forward-thinking, developer-focused base theme for Drupal.
 base theme: classy
-core_version_requirement: ^9 || ^10
+core_version_requirement: ^9 || ^10 || ^11
 
 # Spacelift's default regions:
 #  utility: Utility
